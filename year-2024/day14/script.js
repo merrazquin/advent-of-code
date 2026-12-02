@@ -84,7 +84,7 @@ const part1 = (input, width = 101, height = 103, seconds = 100) => {
                 SE.push(robot)
             }
         }
-    });
+    })
     return multiplyAll([NW, NE, SE, SW].map(quadrant => quadrant.length))
 }
 

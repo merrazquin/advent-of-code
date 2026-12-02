@@ -14,15 +14,15 @@ const preProcessing = input => {
         const [input, output] = connection.split(' -> ')
         let [_, input1, gate, input2] = input.match(/(\w+) (AND|OR|XOR) (\w+)/)
         switch (gate) {
-            case 'AND':
-                gate = '&'
-                break
-            case 'OR':
-                gate = '|'
-                break
-            case 'XOR':
-                gate = '^'
-                break
+        case 'AND':
+            gate = '&'
+            break
+        case 'OR':
+            gate = '|'
+            break
+        case 'XOR':
+            gate = '^'
+            break
         }
         device[output] = {
             input1, input2,

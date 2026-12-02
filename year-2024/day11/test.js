@@ -1,8 +1,8 @@
 const assert = require('assert')
 const { part1, part2, score } = require('./script')
 
-const in1 = `0 1 10 99 999`
-const in2 = `125 17`
+const in1 = '0 1 10 99 999'
+const in2 = '125 17'
 
 describe('Day 11: Plutonian Pebbles', () => {
     describe('Part One', () => {

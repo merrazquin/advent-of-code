@@ -14,18 +14,18 @@ const expandGrid = (grid, width) => {
     const expandedGrid = []
     grid.forEach(element => {
         switch (element) {
-            case '.':
-                expandedGrid.push('.', '.')
-                break;
-            case '#':
-                expandedGrid.push('#', '#')
-                break;
-            case '@':
-                expandedGrid.push('@', '.')
-                break;
-            case 'O':
-                expandedGrid.push('[', ']')
-                break;
+        case '.':
+            expandedGrid.push('.', '.')
+            break
+        case '#':
+            expandedGrid.push('#', '#')
+            break
+        case '@':
+            expandedGrid.push('@', '.')
+            break
+        case 'O':
+            expandedGrid.push('[', ']')
+            break
         }
     })
     return {expandedGrid, expandedWidth: width * 2}
@@ -46,28 +46,28 @@ const move = (robot, instruction, grid, width) => {
 
     let newRobotPosition = robot
     switch (nextCell) {
-        case '#':
-            // do nothing
-            break;
-        case '.':
-            // move into the space, leaving a space in its place
-            grid[robot] = '.'
-            newRobotPosition = nextPosition
-            grid[newRobotPosition] = '@'
-            break;
-        case 'O':
-            newRobotPosition = pushBox(robot, nextPosition, instruction, grid, width)
-            break
-        case '[':
-        case ']':
-            const box = [nextPosition]
-            if (nextCell === '[') {
-                box.push(nextPosition + 1)
-            } else {
-                box.push(nextPosition - 1)
-            }
-            newRobotPosition = pushBigBox(robot, box, instruction, grid, width)
-            break;
+    case '#':
+        // do nothing
+        break
+    case '.':
+        // move into the space, leaving a space in its place
+        grid[robot] = '.'
+        newRobotPosition = nextPosition
+        grid[newRobotPosition] = '@'
+        break
+    case 'O':
+        newRobotPosition = pushBox(robot, nextPosition, instruction, grid, width)
+        break
+    case '[':
+    case ']':
+        const box = [nextPosition]
+        if (nextCell === '[') {
+            box.push(nextPosition + 1)
+        } else {
+            box.push(nextPosition - 1)
+        }
+        newRobotPosition = pushBigBox(robot, box, instruction, grid, width)
+        break
     }
     return newRobotPosition
 }
@@ -79,35 +79,35 @@ const pushBigBox = (robot, boxPositions, instruction, grid, width) => {
         const nextPosition = getNeighboringCell(boxPositions[1], DIRECTIONS[instruction], grid, width)
         const nextCell = grid[nextPosition]
         switch (nextCell) {
-            case '#':
-                // do nothing
-                break;
-            case '.':
-                grid[nextPosition] = grid[boxPositions[1]]
-                grid[boxPositions[1]] = grid[boxPositions[0]]
-                grid[boxPositions[0]] = '@'
-                grid[robot] = '.'
-                newRobotPosition = boxPositions[0]
-                break;
-            case '[':
-            case ']':
-                boxPositions.push(nextPosition)
-                let otherCell = getNeighboringCell(nextPosition, DIRECTIONS[instruction], grid, width)
-                while (grid[otherCell] == ']' || grid[otherCell] == '[') {
-                    boxPositions.push(otherCell)
-                    otherCell = getNeighboringCell(otherCell, DIRECTIONS[instruction], grid, width)
+        case '#':
+            // do nothing
+            break
+        case '.':
+            grid[nextPosition] = grid[boxPositions[1]]
+            grid[boxPositions[1]] = grid[boxPositions[0]]
+            grid[boxPositions[0]] = '@'
+            grid[robot] = '.'
+            newRobotPosition = boxPositions[0]
+            break
+        case '[':
+        case ']':
+            boxPositions.push(nextPosition)
+            let otherCell = getNeighboringCell(nextPosition, DIRECTIONS[instruction], grid, width)
+            while (grid[otherCell] == ']' || grid[otherCell] == '[') {
+                boxPositions.push(otherCell)
+                otherCell = getNeighboringCell(otherCell, DIRECTIONS[instruction], grid, width)
+            }
+            if (grid[otherCell] === '.') {
+                boxPositions.push(otherCell)
+                while (boxPositions.length > 1) {
+                    grid[boxPositions.pop()] = grid[boxPositions[boxPositions.length - 1]]
                 }
-                if (grid[otherCell] === '.') {
-                    boxPositions.push(otherCell)
-                    while (boxPositions.length > 1) {
-                        grid[boxPositions.pop()] = grid[boxPositions[boxPositions.length - 1]]
-                    }
 
-                    newRobotPosition = boxPositions[0]
-                    grid[robot] = '.'
-                    grid[newRobotPosition] = '@'
-                }
-                break;
+                newRobotPosition = boxPositions[0]
+                grid[robot] = '.'
+                grid[newRobotPosition] = '@'
+            }
+            break
         }
         return newRobotPosition
     } else {
@@ -161,32 +161,32 @@ const pushBox = (robot, boxPosition, instruction, grid, width) => {
 
     let newRobotPosition = robot
     switch (nextCell) {
-        case '#':
-            // do nothing
-            break;
-        case '.':
-            grid[nextPosition] = 'O'
+    case '#':
+        // do nothing
+        break
+    case '.':
+        grid[nextPosition] = 'O'
+        newRobotPosition = boxPosition
+        grid[newRobotPosition] = '@'
+        grid[robot] = '.'
+        break
+    case 'O':
+        let boxes = [nextPosition]
+        let otherCell = getNeighboringCell(nextPosition, DIRECTIONS[instruction], grid, width)
+        while (grid[otherCell] == 'O') {
+            boxes.push(otherCell)
+            otherCell = getNeighboringCell(otherCell, DIRECTIONS[instruction], grid, width)
+        }
+        if (grid[otherCell] === '.') {
+            boxes.push(otherCell)
             newRobotPosition = boxPosition
-            grid[newRobotPosition] = '@'
+            while (boxes.length) {
+                grid[boxes.shift()] = 'O'
+            }
             grid[robot] = '.'
-            break;
-        case 'O':
-            let boxes = [nextPosition]
-            let otherCell = getNeighboringCell(nextPosition, DIRECTIONS[instruction], grid, width)
-            while (grid[otherCell] == 'O') {
-                boxes.push(otherCell)
-                otherCell = getNeighboringCell(otherCell, DIRECTIONS[instruction], grid, width)
-            }
-            if (grid[otherCell] === '.') {
-                boxes.push(otherCell)
-                newRobotPosition = boxPosition
-                while (boxes.length) {
-                    grid[boxes.shift()] = 'O'
-                }
-                grid[robot] = '.'
-                grid[newRobotPosition] = '@'
-            }
-            break;
+            grid[newRobotPosition] = '@'
+        }
+        break
     }
 
     return newRobotPosition

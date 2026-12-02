@@ -119,7 +119,7 @@ const part2 = input => {
                 } else {
                     leftBeam.count += beam.count
                 }
-                const rightBeam = beams.find(beam => beam.index === rightIndex);
+                const rightBeam = beams.find(beam => beam.index === rightIndex)
                 if (!rightBeam) {
                     beams.push({
                         id: rightIndex,

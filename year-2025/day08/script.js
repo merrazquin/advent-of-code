@@ -8,7 +8,7 @@ const preProcessing = input => input.trim().split('\n').map((box, id) => {
 })
 
 const getDistance = (boxA, boxB) => Math.sqrt(
-        Math.pow(boxA.x - boxB.x, 2) +
+    Math.pow(boxA.x - boxB.x, 2) +
         Math.pow(boxA.y - boxB.y, 2) +
         Math.pow(boxA.z - boxB.z, 2)
 )

@@ -35,7 +35,7 @@ const part2 = (input, blinks = 75) => {
     let stones = {}
     stonesArr.forEach(stone => {
         stones[stone] = stones[stone] ? (stones[stone] + 1) : 1
-    });
+    })
 
     let i = 0
     while (i < blinks) {

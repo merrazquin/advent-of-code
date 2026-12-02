@@ -9,7 +9,7 @@ const preProcessing = input => {
     registers.forEach(register => {
         const [id, value] = register
         registerObj[id] = parseInt(value)
-    });
+    })
     return {
         pointer: 0,
         output: [],
@@ -23,19 +23,19 @@ const preProcessing = input => {
 const getCombo = (combo, computer) => {
     let val = combo
     switch (combo) {
-        case 4:
-            val = computer.A
-            break
-        case 5:
-            val = computer.B
-            break;
-        case 6:
-            val = computer.C
-            break;
-        case 7:
-            console.log('combo of 7 found')
-            process.exit()
-            break;
+    case 4:
+        val = computer.A
+        break
+    case 5:
+        val = computer.B
+        break
+    case 6:
+        val = computer.C
+        break
+    case 7:
+        console.log('combo of 7 found')
+        process.exit()
+        break
     }
     return val
 }

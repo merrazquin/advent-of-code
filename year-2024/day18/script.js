@@ -21,7 +21,7 @@ const getPath = (grid) => {
 
 const part1 = (input, range = 70, bytes = 1024) => {
     const bytePositions = preProcessing(input)
-    const grid = Array.from({ length: range + 1 }, () => Array(range + 1).fill(1));
+    const grid = Array.from({ length: range + 1 }, () => Array(range + 1).fill(1))
     for (let i = 0; i < bytes; i++) {
         const {x, y} = bytePositions[i]
         grid[y][x] = 0
@@ -34,7 +34,7 @@ const part1 = (input, range = 70, bytes = 1024) => {
 
 const part2 = (input, range = 70, bytes = 1024) => {
     const bytePositions = preProcessing(input)
-    const grid = Array.from({ length: range + 1 }, () => Array(range + 1).fill(1));
+    const grid = Array.from({ length: range + 1 }, () => Array(range + 1).fill(1))
     for (let i = 0; i < bytes; i++) {
         const {x, y} = bytePositions[i]
         grid[y][x] = 0
